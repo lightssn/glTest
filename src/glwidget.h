@@ -3,6 +3,7 @@
 #include <QOpenGLWidget>
 #include <QTimer>
 #include <memory>
+#include <vector>
 
 class Shader;
 class Texture;
@@ -35,6 +36,12 @@ public:
     // 从文件加载纹理
     void loadTexture(const std::string& filepath);
 
+    // 移除纹理（恢复默认棋盘格）
+    void removeTexture();
+
+    // 启用/禁用自动旋转
+    void setRotationEnabled(bool enabled);
+
     // 设置立方体缩放 (0.1 ~ 2.0)
     void setScale(float scale);
 
@@ -56,8 +63,8 @@ protected:
     void wheelEvent(QWheelEvent* event) override;
 
 private:
-    // 更新 MVP 矩阵并传入着色器
-    void updateMVP(Shader& shader);
+    // 创建默认棋盘格纹理
+    void createDefaultTexture();
 
     // ---- 核心组件 (使用设计模式) ----
     std::unique_ptr<Shader>          m_shader;          // 着色器程序
@@ -65,16 +72,17 @@ private:
     std::unique_ptr<RenderStrategy>  m_renderStrategy;  // 渲染策略
 
     // ---- 变换参数 ----
-    float m_rotation = 0.0f;    // 旋转角度 (度)
-    float m_scale    = 1.0f;    // 缩放系数
-    float m_rotateX  = 0.0f;    // 鼠标拖拽累积旋转 X
-    float m_rotateY  = 0.0f;    // 鼠标拖拽累积旋转 Y
+    float m_rotation        = 0.0f;   // 旋转角度 (度)
+    float m_scale           = 1.0f;   // 缩放系数
+    float m_rotateX         = 0.0f;   // 鼠标拖拽累积旋转 X
+    float m_rotateY         = 0.0f;   // 鼠标拖拽累积旋转 Y
+    bool  m_rotationEnabled = true;   // 自动旋转开关
 
     // ---- 鼠标交互 ----
-    QPoint m_lastMousePos;      // 鼠标拖拽的上一次位置
+    QPoint m_lastMousePos;            // 鼠标拖拽的上一次位置
 
     // ---- 渲染循环 ----
-    QTimer* m_renderTimer;      // 驱动渲染的定时器 (≈60fps)
-    QTimer* m_fpsTimer;         // FPS 统计定时器 (每秒)
-    int     m_frameCount = 0;   // 当前秒的帧计数
+    QTimer* m_renderTimer;            // 驱动渲染的定时器 (≈60fps)
+    QTimer* m_fpsTimer;               // FPS 统计定时器 (每秒)
+    int     m_frameCount = 0;         // 当前秒的帧计数
 };

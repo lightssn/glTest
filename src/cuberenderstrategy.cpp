@@ -10,45 +10,45 @@ static const float CUBE_VERTICES[] = {
     // ---- 位置 (xyz) ----  纹理坐标 (uv)  法线 (xyz) ----
     // 前面 (Front, +Z)
     -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,  0.0f,  0.0f,  1.0f,
-     0.5f, -0.5f,  0.5f,  1.0f, 0.0f,  0.0f,  0.0f,  1.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 1.0f,  0.0f,  0.0f,  1.0f,
+    0.5f, -0.5f,  0.5f,  1.0f, 0.0f,  0.0f,  0.0f,  1.0f,
+    0.5f,  0.5f,  0.5f,  1.0f, 1.0f,  0.0f,  0.0f,  1.0f,
     -0.5f,  0.5f,  0.5f,  0.0f, 1.0f,  0.0f,  0.0f,  1.0f,
     // 后面 (Back, -Z)
-     0.5f, -0.5f, -0.5f,  0.0f, 0.0f,  0.0f,  0.0f, -1.0f,
+    0.5f, -0.5f, -0.5f,  0.0f, 0.0f,  0.0f,  0.0f, -1.0f,
     -0.5f, -0.5f, -0.5f,  1.0f, 0.0f,  0.0f,  0.0f, -1.0f,
     -0.5f,  0.5f, -0.5f,  1.0f, 1.0f,  0.0f,  0.0f, -1.0f,
-     0.5f,  0.5f, -0.5f,  0.0f, 1.0f,  0.0f,  0.0f, -1.0f,
+    0.5f,  0.5f, -0.5f,  0.0f, 1.0f,  0.0f,  0.0f, -1.0f,
     // 上面 (Top, +Y)
     -0.5f,  0.5f, -0.5f,  0.0f, 0.0f,  0.0f,  1.0f,  0.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 0.0f,  0.0f,  1.0f,  0.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 1.0f,  0.0f,  1.0f,  0.0f,
+    0.5f,  0.5f, -0.5f,  1.0f, 0.0f,  0.0f,  1.0f,  0.0f,
+    0.5f,  0.5f,  0.5f,  1.0f, 1.0f,  0.0f,  1.0f,  0.0f,
     -0.5f,  0.5f,  0.5f,  0.0f, 1.0f,  0.0f,  1.0f,  0.0f,
     // 下面 (Bottom, -Y)
     -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,  0.0f, -1.0f,  0.0f,
-     0.5f, -0.5f,  0.5f,  1.0f, 0.0f,  0.0f, -1.0f,  0.0f,
-     0.5f, -0.5f, -0.5f,  1.0f, 1.0f,  0.0f, -1.0f,  0.0f,
+    0.5f, -0.5f,  0.5f,  1.0f, 0.0f,  0.0f, -1.0f,  0.0f,
+    0.5f, -0.5f, -0.5f,  1.0f, 1.0f,  0.0f, -1.0f,  0.0f,
     -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,  0.0f, -1.0f,  0.0f,
     // 右面 (Right, +X)
-     0.5f, -0.5f, -0.5f,  0.0f, 0.0f,  1.0f,  0.0f,  0.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 0.0f,  1.0f,  0.0f,  0.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 1.0f,  1.0f,  0.0f,  0.0f,
-     0.5f, -0.5f,  0.5f,  0.0f, 1.0f,  1.0f,  0.0f,  0.0f,
+    0.5f, -0.5f, -0.5f,  0.0f, 0.0f,  1.0f,  0.0f,  0.0f,
+    0.5f,  0.5f, -0.5f,  1.0f, 0.0f,  1.0f,  0.0f,  0.0f,
+    0.5f,  0.5f,  0.5f,  1.0f, 1.0f,  1.0f,  0.0f,  0.0f,
+    0.5f, -0.5f,  0.5f,  0.0f, 1.0f,  1.0f,  0.0f,  0.0f,
     // 左面 (Left, -X)
     -0.5f, -0.5f,  0.5f,  0.0f, 0.0f, -1.0f,  0.0f,  0.0f,
     -0.5f,  0.5f,  0.5f,  1.0f, 0.0f, -1.0f,  0.0f,  0.0f,
     -0.5f,  0.5f, -0.5f,  1.0f, 1.0f, -1.0f,  0.0f,  0.0f,
     -0.5f, -0.5f, -0.5f,  0.0f, 1.0f, -1.0f,  0.0f,  0.0f,
-};
+    };
 
 // 索引数据 (36 个索引 = 6 个面 × 2 三角形 × 3 顶点)
 static const unsigned int CUBE_INDICES[] = {
-     0,  1,  2,   0,  2,  3,   // 前面
-     4,  5,  6,   4,  6,  7,   // 后面
-     8, 11, 10,   8, 10,  9,   // 上面 (CCW from +Y, 法线向外)
+    0,  1,  2,   0,  2,  3,   // 前面
+    4,  5,  6,   4,  6,  7,   // 后面
+    8, 11, 10,   8, 10,  9,   // 上面 (CCW from +Y, 法线向外)
     12, 15, 14,  12, 14, 13,   // 下面 (CCW from -Y, 法线向外)
     16, 17, 18,  16, 18, 19,   // 右面
     20, 21, 22,  20, 22, 23,   // 左面
-};
+    };
 
 // stride: 每个顶点的字节数 (8 floats × 4 bytes)
 static const int STRIDE = 8 * 4;
@@ -68,7 +68,7 @@ void CubeRenderStrategy::init(QOpenGLFunctions_3_3_Core* gl) {
 
     m_gl->glBindVertexArray(m_vao);
 
-    // ---- VBO: 上传顶点数据到 GPU ----
+    //复制坐标到显存
     m_gl->glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
     m_gl->glBufferData(GL_ARRAY_BUFFER, sizeof(CUBE_VERTICES), CUBE_VERTICES, GL_STATIC_DRAW);
 
@@ -94,7 +94,7 @@ void CubeRenderStrategy::init(QOpenGLFunctions_3_3_Core* gl) {
 
     printf("[CubeRenderStrategy] 初始化完成 (%d 顶点, %d 索引)\n",
            24, m_indexCount);
-}
+    }
 
 void CubeRenderStrategy::render(QOpenGLFunctions_3_3_Core* gl, Shader& shader) {
     if (!m_vao) return;
@@ -115,8 +115,8 @@ void CubeRenderStrategy::render(QOpenGLFunctions_3_3_Core* gl, Shader& shader) {
     m_gl->glBindVertexArray(0);
 
     shader.unbind();
-}
+    }
 
 void CubeRenderStrategy::setTexture(unsigned int texId) {
     m_textureId = texId;
-}
+    }

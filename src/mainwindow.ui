@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>960</width><height>640</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>glTest 三维渲染</string>
+  </property>
+  <!-- ============ 中央部件 ============ -->
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">0</property>
+    <property name="leftMargin">0</property>
+    <property name="topMargin">0</property>
+    <property name="rightMargin">0</property>
+    <property name="bottomMargin">0</property>
+    <!-- ===== 自定义标题栏 ===== -->
+    <item>
+     <widget class="QWidget" name="titleBar" native="true">
+      <property name="minimumSize">
+       <size><width>0</width><height>38</height></size>
+      </property>
+      <property name="maximumSize">
+       <size><width>16777215</width><height>38</height></size>
+      </property>
+      <property name="cursor">
+       <cursorShape>ArrowCursor</cursorShape>
+      </property>
+      <layout class="QHBoxLayout" name="titleBarLayout">
+       <property name="spacing">4</property>
+       <property name="leftMargin">12</property>
+       <property name="topMargin">0</property>
+       <property name="rightMargin">4</property>
+       <property name="bottomMargin">0</property>
+       <!-- 应用图标 -->
+       <item>
+        <widget class="QLabel" name="iconLabel">
+         <property name="text"><string>🎨</string></property>
+         <property name="styleSheet">
+          <string notr="true">font-size: 18px; padding: 0px;</string>
+         </property>
+        </widget>
+       </item>
+       <!-- 标题 -->
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="text"><string>glTest · 三维渲染学习工具</string></property>
+         <property name="styleSheet">
+          <string notr="true">color: #e0e0e0; font-size: 13px; font-weight: 600; padding: 0px;</string>
+         </property>
+        </widget>
+       </item>
+       <!-- 弹性空间 -->
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeHint" stdset="0">
+          <size><width>40</width><height>20</height></size>
+         </property>
+        </spacer>
+       </item>
+       <!-- FPS 显示 -->
+       <item>
+        <widget class="QLabel" name="fpsLabel">
+         <property name="text"><string>FPS: --</string></property>
+         <property name="styleSheet">
+          <string notr="true">color: #4fc3f7; font-size: 12px; font-weight: bold; padding: 2px 8px; background: rgba(79,195,247,0.1); border-radius: 4px;</string>
+         </property>
+        </widget>
+       </item>
+       <!-- 最小化按钮 -->
+       <item>
+        <widget class="QPushButton" name="minBtn">
+         <property name="minimumSize">
+          <size><width>36</width><height>28</height></size>
+         </property>
+         <property name="maximumSize">
+          <size><width>36</width><height>28</height></size>
+         </property>
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>─</string></property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton { background: transparent; color: #aaa; border: none; font-size: 14px; font-weight: bold; border-radius: 4px; }
+QPushButton:hover { background: #35355a; color: #fff; }</string>
+         </property>
+        </widget>
+       </item>
+       <!-- 关闭按钮 -->
+       <item>
+        <widget class="QPushButton" name="closeBtn">
+         <property name="minimumSize">
+          <size><width>36</width><height>28</height></size>
+         </property>
+         <property name="maximumSize">
+          <size><width>36</width><height>28</height></size>
+         </property>
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>✕</string></property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton { background: transparent; color: #aaa; border: none; font-size: 13px; font-weight: bold; border-radius: 4px; }
+QPushButton:hover { background: #e53935; color: #fff; }</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <!-- ===== 内容区域 ===== -->
+    <item>
+     <widget class="QWidget" name="contentArea" native="true">
+      <layout class="QHBoxLayout" name="contentLayout">
+       <property name="spacing">8</property>
+       <property name="leftMargin">6</property>
+       <property name="topMargin">4</property>
+       <property name="rightMargin">6</property>
+       <property name="bottomMargin">6</property>
+       <!-- 左侧: OpenGL -->
+       <item>
+        <widget class="GLWidget" name="glWidget" native="true">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+           <horstretch>1</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size><width>320</width><height>240</height></size>
+         </property>
+        </widget>
+       </item>
+       <!-- 右侧: 控制面板 -->
+       <item>
+        <widget class="QWidget" name="controlPanel" native="true">
+         <property name="minimumSize">
+          <size><width>210</width><height>0</height></size>
+         </property>
+         <property name="maximumSize">
+          <size><width>210</width><height>16777215</height></size>
+         </property>
+         <layout class="QVBoxLayout" name="controlLayout">
+          <property name="spacing">12</property>
+          <property name="leftMargin">0</property>
+          <property name="topMargin">0</property>
+          <property name="rightMargin">0</property>
+          <property name="bottomMargin">0</property>
+          <!-- 纹理控制 -->
+          <item>
+           <widget class="QGroupBox" name="texGroup">
+            <property name="title"><string>📦 纹理控制</string></property>
+            <layout class="QVBoxLayout" name="texLayout">
+             <property name="spacing">8</property>
+             <property name="leftMargin">10</property>
+             <property name="topMargin">16</property>
+             <property name="rightMargin">10</property>
+             <property name="bottomMargin">10</property>
+             <item>
+              <widget class="QPushButton" name="loadTexBtn">
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+               <property name="text"><string>📁 加载纹理</string></property>
+               <property name="minimumSize"><size><width>0</width><height>32</height></size></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="removeTexBtn">
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+               <property name="text"><string>🗑 移除纹理</string></property>
+               <property name="minimumSize"><size><width>0</width><height>32</height></size></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <!-- 旋转控制 -->
+          <item>
+           <widget class="QGroupBox" name="rotGroup">
+            <property name="title"><string>🔄 旋转控制</string></property>
+            <layout class="QVBoxLayout" name="rotLayout">
+             <property name="spacing">8</property>
+             <property name="leftMargin">10</property>
+             <property name="topMargin">16</property>
+             <property name="rightMargin">10</property>
+             <property name="bottomMargin">10</property>
+             <item>
+              <widget class="QPushButton" name="toggleRotBtn">
+               <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+               <property name="text"><string>⏸ 暂停旋转</string></property>
+               <property name="checkable">true</property>
+               <property name="minimumSize"><size><width>0</width><height>40</height></size></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <!-- 缩放控制 -->
+          <item>
+           <widget class="QGroupBox" name="scaleGroup">
+            <property name="title"><string>🔍 缩放控制</string></property>
+            <layout class="QVBoxLayout" name="scaleLayout">
+             <property name="spacing">8</property>
+             <property name="leftMargin">10</property>
+             <property name="topMargin">16</property>
+             <property name="rightMargin">10</property>
+             <property name="bottomMargin">10</property>
+             <item>
+              <widget class="QLabel" name="scaleLabel">
+               <property name="text"><string>缩放: 100%</string></property>
+               <property name="styleSheet">
+                <string notr="true">color: #ccc; font-size: 12px; font-weight: 600;</string>
+               </property>
+               <property name="alignment"><set>Qt::AlignCenter</set></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSlider" name="scaleSlider">
+               <property name="minimum">10</property>
+               <property name="maximum">200</property>
+               <property name="value">100</property>
+               <property name="orientation"><enum>Qt::Horizontal</enum></property>
+               <property name="tickPosition"><enum>QSlider::TicksBelow</enum></property>
+               <property name="tickInterval">20</property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <!-- 底部弹性 -->
+          <item>
+           <spacer>
+            <property name="orientation"><enum>Qt::Vertical</enum></property>
+            <property name="sizeHint" stdset="0">
+             <size><width>20</width><height>20</height></size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>GLWidget</class>
+   <extends>QOpenGLWidget</extends>
+   <header>glwidget.h</header>
+   <container>0</container>
+  </customwidget>
+ </customwidgets>
+ <connections/>
+</ui>
