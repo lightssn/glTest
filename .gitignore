@@ -1,0 +1,25 @@
+# 构建输出
+build/
+build-vs/
+build-debug/
+*.exe
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# vcpkg
+.vcpkg/
+
+# Claude
+.claude/
+
+# 其他
+*.o
+*.obj
+*.lib
+*.dll
+*.exp
+*.pdb
+*.ilk
