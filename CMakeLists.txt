@@ -26,7 +26,6 @@ add_executable(glTest
     src/mainwindow.ui     # Qt Designer UI 文件
     src/glwidget.cpp
     src/texture.cpp
-    src/texturefactory.cpp
     src/cuberenderstrategy.cpp
 )
 

@@ -1,7 +1,6 @@
 #include "glwidget.h"
 #include "shader.h"
 #include "texture.h"
-#include "texturefactory.h"
 #include "cuberenderstrategy.h"
 
 #include <QMouseEvent>
@@ -93,7 +92,7 @@ void GLWidget::paintGL() {
     // 帧计数 (用于 FPS 统计)
     ++m_frameCount;
 
-    // 清空颜色缓冲和深度缓冲
+    // 清空颜色和深度缓冲
     GLFunctions::instance().glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     if (!m_shader || !m_shader->isValid() || !m_renderStrategy) return;
@@ -121,9 +120,16 @@ void GLWidget::paintGL() {
 
     // --- 投影矩阵 (Projection) ---
     // 透视投影: 模拟人眼"近大远小"效果
+    // 正交投影: 无透视变形，物体大小与距离无关
     float aspect = static_cast<float>(width()) / std::max(height(), 1);
     QMatrix4x4 projection;
-    projection.perspective(45.0f, aspect, 0.1f, 100.0f);
+    if (m_orthoMode) {
+        // 正交投影: left/right/bottom/top/near/far
+        float size = 2.0f;
+        projection.ortho(-size * aspect, size * aspect, -size, size, 0.1f, 100.0f);
+    } else {
+        projection.perspective(45.0f, aspect, 0.1f, 100.0f);
+    }
 
     // 传入着色器 uniform 变量
     m_shader->setMat4("uModel",       model.constData());
@@ -133,13 +139,12 @@ void GLWidget::paintGL() {
 
     // ---- 使用策略模式渲染 ----
     m_renderStrategy->render(&GLFunctions::instance(), *m_shader);
-    }
+    }//paintGL
 
 // 加载纹理
 void GLWidget::loadTexture(const std::string& filepath) {
     makeCurrent();
-    TextureFactory factory;
-    auto tex = factory.createFromFile(filepath);
+    auto tex = Texture::fromFile(filepath);
     if (tex) {
         m_texture = std::move(tex);
         m_renderStrategy->setTexture(m_texture->id());
@@ -204,6 +209,14 @@ void GLWidget::createDefaultTexture() {
     defaultTex->create(checker, TEX_SIZE, TEX_SIZE);
     m_texture = std::move(defaultTex);
     m_renderStrategy->setTexture(m_texture->id());
+}
+
+// ============================================================
+// 设置投影模式: true=正交, false=透视
+// ============================================================
+void GLWidget::setProjectionMode(bool ortho) {
+    m_orthoMode = ortho;
+    update();
 }
 
 // ============================================================

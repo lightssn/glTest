@@ -30,6 +30,10 @@ private:
     void setupStyleSheets();       // 加载暗黑主题样式
     void setupTitleBar();          // 标题栏事件
     bool eventFilter(QObject* obj, QEvent* event) override;  // 标题栏拖拽
+#ifdef _WIN32
+    bool nativeEvent(const QByteArray& eventType, void* message,
+                     long* result) override;  // Windows 窗口边缘调整大小
+#endif
 
     // .ui 中定义的控件（由 setupUi() 创建）
     GLWidget*    m_glWidget    = nullptr;
@@ -37,6 +41,7 @@ private:
     QPushButton* m_loadTexBtn  = nullptr;
     QPushButton* m_removeTexBtn = nullptr;
     QPushButton* m_toggleRotBtn = nullptr;
+    QPushButton* m_viewToggleBtn = nullptr;
     QPushButton* m_minBtn      = nullptr;
     QPushButton* m_closeBtn    = nullptr;
     QLabel*      m_scaleLabel  = nullptr;

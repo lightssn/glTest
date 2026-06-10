@@ -1,4 +1,5 @@
 #include <QApplication>
+#include <QFont>
 #include <QSurfaceFormat>
 #include <cstdio>
 
@@ -17,6 +18,9 @@ int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
     app.setApplicationName("glTest");
     app.setApplicationVersion("1.0");
+
+    QFont f("Microsoft YaHei", 9);
+    app.setFont(f);
 
     FreeImage_Initialise(true);
     printf("[main] FreeImage %s 初始化完成\n", FreeImage_GetVersion());

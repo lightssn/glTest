@@ -162,7 +162,7 @@ public:
     bool   isValid() const { return m_program != 0; }
 
 private:
-    // 编译单个着色器
+    //编译着色器
     static GLuint compileShader(GLenum type, const char* source) {
         GLuint shader = GLFunctions::instance().glCreateShader(type);
         GLFunctions::instance().glShaderSource(shader, 1, &source, nullptr);

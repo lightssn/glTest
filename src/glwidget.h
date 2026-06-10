@@ -41,9 +41,14 @@ public:
 
     // 启用/禁用自动旋转
     void setRotationEnabled(bool enabled);
+    bool rotationEnabled() const { return m_rotationEnabled; }
 
     // 设置立方体缩放 (0.1 ~ 2.0)
     void setScale(float scale);
+
+    // 设置投影模式: true=正交, false=透视
+    void setProjectionMode(bool ortho);
+    bool isOrtho() const { return m_orthoMode; }
 
 signals:
     // 每秒发射一次，更新主窗口标题
@@ -77,6 +82,7 @@ private:
     float m_rotateX         = 0.0f;   // 鼠标拖拽累积旋转 X
     float m_rotateY         = 0.0f;   // 鼠标拖拽累积旋转 Y
     bool  m_rotationEnabled = true;   // 自动旋转开关
+    bool  m_orthoMode       = false;  // 投影模式: false=透视, true=正交
 
     // ---- 鼠标交互 ----
     QPoint m_lastMousePos;            // 鼠标拖拽的上一次位置
