@@ -253,9 +253,7 @@ bool MainWindow::eventFilter(QObject* obj, QEvent* event) {
     return QMainWindow::eventFilter(obj, event);
 }
 
-// ============================================================
 // Windows 窗口边缘调整大小 (6px 宽的可拖拽边框)
-// ============================================================
 #ifdef _WIN32
 bool MainWindow::nativeEvent(const QByteArray& eventType, void* message,
                              long* result) {

@@ -1,5 +1,6 @@
 #include <QApplication>
 #include <QFont>
+#include <QFontDatabase>
 #include <QSurfaceFormat>
 #include <cstdio>
 
@@ -19,7 +20,20 @@ int main(int argc, char* argv[]) {
     app.setApplicationName("glTest");
     app.setApplicationVersion("1.0");
 
+    // 字体: Windows 用微软雅黑, Linux 查找中文字体
+#ifdef _WIN32
     QFont f("Microsoft YaHei", 9);
+#else
+    QStringList cjk = {"WenQuanYi Micro Hei","Noto Sans CJK SC",
+                       "Noto Sans SC","Droid Sans Fallback","sans-serif"};
+    QString chosen;
+    for (auto &n : QFontDatabase().families())
+        if (cjk.contains(n)) { chosen = n; break; }
+    if (chosen.isEmpty())
+        printf("\033[31m[main] 未找到中文字体, 请安装: sudo apt install fonts-wqy-microhei fonts-noto-color-emoji\033[0m\n");
+    QFont f(chosen.isEmpty() ? "sans-serif" : chosen, 9);
+    f.setFamilies({f.family(), "Noto Color Emoji", "emoji"});
+#endif
     app.setFont(f);
 
     FreeImage_Initialise(true);

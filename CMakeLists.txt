@@ -11,12 +11,6 @@ if(MSVC)
     add_compile_options(/utf-8)
 endif()
 
-# ============================================================
-# 使用 vcpkg 管理第三方库
-# 配置方式: cmake --preset default
-# 依赖: Qt5 (Widgets + OpenGL), FreeImage (图像加载)
-# ============================================================
-
 find_package(Qt5 REQUIRED COMPONENTS Widgets OpenGL)
 find_package(FreeImage REQUIRED)
 
@@ -33,5 +27,13 @@ target_include_directories(glTest PRIVATE src)
 target_link_libraries(glTest PRIVATE
     Qt5::Widgets
     Qt5::OpenGL
-    freeimage::FreeImage
 )
+if(WIN32)
+target_link_libraries(glTest PRIVATE
+	freeimage::FreeImage
+)
+else()
+target_link_libraries(glTest PRIVATE
+	FreeImage::FreeImage
+)
+endif()
