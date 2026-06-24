@@ -37,3 +37,12 @@ target_link_libraries(glTest PRIVATE
 	FreeImage::FreeImage
 )
 endif()
+
+# 部署 style.qss 到可执行文件同级目录（开发调试用）
+configure_file(${CMAKE_SOURCE_DIR}/src/style.qss ${CMAKE_BINARY_DIR}/style.qss COPYONLY)
+# CMake 多配置生成器（如 VS）会将 exe 放在 ${CMAKE_BINARY_DIR}/$(Configuration)/
+# 因此添加 post-build 命令拷贝到构建输出目录
+add_custom_command(TARGET glTest POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_BINARY_DIR}/style.qss
+        $<TARGET_FILE_DIR:glTest>/style.qss)

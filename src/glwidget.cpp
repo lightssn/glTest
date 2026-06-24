@@ -229,3 +229,13 @@ void GLWidget::removeTexture() {
 void GLWidget::setRotationEnabled(bool enabled) {
     m_rotationEnabled = enabled;
     }
+
+// ============================================================
+// 设置 3D 视口背景色（主题切换用）
+// ============================================================
+void GLWidget::setClearColor(float r, float g, float b) {
+    makeCurrent();
+    GLFunctions::instance().glClearColor(r, g, b, 1.0f);
+    doneCurrent();
+    update();  // 立即重绘
+    }

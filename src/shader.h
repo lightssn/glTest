@@ -13,9 +13,9 @@ layout(location = 1) in vec2 aTexCoord;
 layout(location = 2) in vec3 aNormal;
 
 //输出到片段着色器
-out vec2 vTexCoord;
-out vec3 vFragPos;    // 片段在世界空间的位置（用于光照）
-out vec3 vNormal;     // 片段在世界空间的法线
+out vec2 vTexCoord; //纹理坐标
+out vec3 vFragPos;    //世界空间顶点位置
+out vec3 vNormal;     //世界空间法线
 
 // MVP 矩阵
 uniform mat4 uModel;       // 模型矩阵: 局部 → 世界
@@ -23,7 +23,7 @@ uniform mat4 uView;        // 观察矩阵: 世界 → 观察
 uniform mat4 uProjection;  // 投影矩阵: 观察 → 裁剪
 
 void main() {
-    gl_Position = uProjection * uView * uModel * vec4(aPos, 1.0);
+    gl_Position = uProjection * uView * uModel * vec4(aPos, 1.0); //内建变量，用于gpu光栅化
 
     //传递纹理坐标
     vTexCoord = aTexCoord;
@@ -72,12 +72,12 @@ class Shader {
         // 禁止拷贝，允许移动
         Shader(const Shader&) = delete;
         Shader& operator=(const Shader&) = delete;
-        Shader(Shader&& other) noexcept : m_program(other.m_program) { other.m_program = 0; }
+        Shader(Shader&& other) noexcept : _program(other._program) { other._program = 0; }
         Shader& operator=(Shader&& other) noexcept {
             if (this != &other) {
                 cleanup();
-                m_program = other.m_program;
-                other.m_program = 0;
+                _program = other._program;
+                other._program = 0;
                 }
             return *this;
             }
@@ -93,17 +93,17 @@ class Shader {
             if (!frag) { GLFunctions::instance().glDeleteShader(vert); return false; }
 
             //链接着色器程序
-            m_program = GLFunctions::instance().glCreateProgram();
-            GLFunctions::instance().glAttachShader(m_program, vert);
-            GLFunctions::instance().glAttachShader(m_program, frag);
-            GLFunctions::instance().glLinkProgram(m_program);
+            _program = GLFunctions::instance().glCreateProgram();
+            GLFunctions::instance().glAttachShader(_program, vert);
+            GLFunctions::instance().glAttachShader(_program, frag);
+            GLFunctions::instance().glLinkProgram(_program);
 
             // 检查链接是否成功
             GLint success = 0;
-            GLFunctions::instance().glGetProgramiv(m_program, GL_LINK_STATUS, &success);
+            GLFunctions::instance().glGetProgramiv(_program, GL_LINK_STATUS, &success);
             if (!success) {
                 char log[512];
-                GLFunctions::instance().glGetProgramInfoLog(m_program, sizeof(log), nullptr, log);
+                GLFunctions::instance().glGetProgramInfoLog(_program, sizeof(log), nullptr, log);
                 printf("[Shader] 程序链接失败: %s\n", log);
                 cleanup();
                 GLFunctions::instance().glDeleteShader(vert);
@@ -118,25 +118,25 @@ class Shader {
             }
 
         //激活着色器程序
-        void bind()   const { GLFunctions::instance().glUseProgram(m_program); }
+        void bind()   const { GLFunctions::instance().glUseProgram(_program); }
         void unbind() const { GLFunctions::instance().glUseProgram(0); }
 
         // ---- Uniform 设置工具函数 ----
         void setMat4(const char* name, const float* mat) const {
-            GLFunctions::instance().glUniformMatrix4fv(GLFunctions::instance().glGetUniformLocation(m_program, name), 1, GL_FALSE, mat);
+            GLFunctions::instance().glUniformMatrix4fv(GLFunctions::instance().glGetUniformLocation(_program, name), 1, GL_FALSE, mat);
             }
         void setVec3(const char* name, float x, float y, float z) const {
-            GLFunctions::instance().glUniform3f(GLFunctions::instance().glGetUniformLocation(m_program, name), x, y, z);
+            GLFunctions::instance().glUniform3f(GLFunctions::instance().glGetUniformLocation(_program, name), x, y, z);
             }
         void setFloat(const char* name, float val) const {
-            GLFunctions::instance().glUniform1f(GLFunctions::instance().glGetUniformLocation(m_program, name), val);
+            GLFunctions::instance().glUniform1f(GLFunctions::instance().glGetUniformLocation(_program, name), val);
             }
         void setInt(const char* name, int val) const {
-            GLFunctions::instance().glUniform1i(GLFunctions::instance().glGetUniformLocation(m_program, name), val);
+            GLFunctions::instance().glUniform1i(GLFunctions::instance().glGetUniformLocation(_program, name), val);
             }
 
-        GLuint program() const { return m_program; }
-        bool   isValid() const { return m_program != 0; }
+        GLuint program() const { return _program; }
+        bool   isValid() const { return _program != 0; }
 
     private:
         //编译着色器
@@ -159,8 +159,8 @@ class Shader {
             }
 
         void cleanup() {
-            if (m_program) { GLFunctions::instance().glDeleteProgram(m_program); m_program = 0; }
+            if (_program) { GLFunctions::instance().glDeleteProgram(_program); _program = 0; }
             }
 
-        GLuint m_program = 0;
+        GLuint _program = 0;
     };// Shader

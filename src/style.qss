@@ -1,0 +1,163 @@
+/* ============================================================
+   glTest 暗黑主题样式
+   ============================================================
+   修改此文件并保存即可实时生效（无需重新编译）！
+
+   快速演示:
+     1. 运行程序，点击控制面板中的 "🎨 切换主题" 按钮
+     2. 或手动编辑此文件中的颜色值后保存
+     3. 界面样式会立刻刷新
+
+   提示: 每修改一次并保存，程序标题栏会显示 "✨ QSS 已刷新"
+   ============================================================ */
+
+/* ----- 全局背景 ----- */
+QMainWindow,
+QWidget#centralWidget {
+    background: #0d0d0d;
+}
+QWidget#contentArea {
+    background: transparent;
+}
+QWidget#controlPanel {
+    background: transparent;
+}
+
+/* ========== 标题栏 ========== */
+QWidget#titleBar {
+    background: #111111;
+    border-bottom: 1px solid #222222;
+}
+QLabel#iconLabel {
+    font-size: 36pt;
+    padding: 0px;
+}
+QLabel#titleLabel {
+    color: #e0e0e0;
+    font-size: 12pt;
+    font-weight: 600;
+    padding: 0px;
+}
+QLabel#fpsLabel {
+    color: #4fc3f7;
+    font-size: 12pt;
+    font-weight: bold;
+    padding: 2px 12px;
+    background: rgba(79, 195, 247, 0.1);
+    border-radius: 6px;
+}
+
+/* ----- 标题栏按钮（最小化/关闭） ----- */
+QPushButton#minBtn {
+    background: transparent;
+    color: #aaa;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+QPushButton#minBtn:hover {
+    background: #35355a;
+    color: #fff;
+}
+QPushButton#closeBtn {
+    background: transparent;
+    color: #aaa;
+    border: none;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+QPushButton#closeBtn:hover {
+    background: #e53935;
+    color: #fff;
+}
+
+/* ========== 分组框 ========== */
+QGroupBox {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    margin-top: 8px;
+    padding-top: 20px;
+    color: #888888;
+    font-weight: 600;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 6px;
+    color: #aaaaaa;
+}
+
+/* ========== 按钮 ========== */
+QPushButton {
+    background: #222222;
+    color: #dddddd;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: 600;
+    font-size: 9pt;
+}
+QPushButton:hover {
+    background: #333333;
+    border-color: #555555;
+    color: #ffffff;
+}
+QPushButton:pressed {
+    background: #181818;
+}
+QPushButton#toggleRotBtn:checked {
+    background: #1a1a1a;
+    border-color: #444444;
+    color: #888888;
+}
+QPushButton#toggleRotBtn:checked:hover {
+    background: #2a2a2a;
+}
+QPushButton#demoThemeBtn {
+    font-size: 8pt;
+    padding: 6px 12px;
+}
+
+/* ========== 缩放标签 ========== */
+QLabel#scaleLabel {
+    color: #ccc;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ========== 滑块 ========== */
+QSlider::groove:horizontal {
+    height: 6px;
+    background: #222222;
+    border-radius: 3px;
+}
+QSlider::handle:horizontal {
+    background: #666666;
+    border: none;
+    width: 18px;
+    height: 18px;
+    margin: -6px 0;
+    border-radius: 9px;
+}
+QSlider::handle:horizontal:hover {
+    background: #888888;
+    width: 20px;
+    height: 20px;
+    margin: -7px 0;
+}
+QSlider::sub-page:horizontal {
+    background: #555555;
+    border-radius: 3px;
+}
+
+/* ========== 工具提示 ========== */
+QToolTip {
+    background: #1a1a1a;
+    color: #e0e0e0;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    padding: 4px 8px;
+}

@@ -50,6 +50,9 @@ public:
     void setProjectionMode(bool ortho);
     bool isOrtho() const { return m_orthoMode; }
 
+    // 设置 3D 视口背景色（用于白主题）
+    void setClearColor(float r, float g, float b);
+
 signals:
     // 每秒发射一次，更新主窗口标题
     void fpsUpdated(int fps);

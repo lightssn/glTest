@@ -2,6 +2,7 @@
 build/
 build-vs/
 build-debug/
+build_u24/
 *.exe
 
 # IDE
