@@ -53,10 +53,9 @@ GLWidget::~GLWidget() {
     }
 
 void GLWidget::initializeGL() {
-    // 初始化 OpenGL 3.3 Core Profile 函数指针 (Singleton)
-    GLFunctions::instance().init();
+    GLFunctions::instance().init(); //初始化OpenGL函数指针
 
-    // 设置 OpenGL 状态
+    //设置OpenGL状态
     GLFunctions::instance().glEnable(GL_DEPTH_TEST);   // 开启深度测试: 正确遮挡关系
     GLFunctions::instance().glEnable(GL_CULL_FACE);    // 开启背面剔除: 提升性能
     GLFunctions::instance().glCullFace(GL_BACK);       // 剔除背面
@@ -66,7 +65,7 @@ void GLWidget::initializeGL() {
     printf("[GLWidget] 渲染器: %s\n", (const char*)GLFunctions::instance().glGetString(GL_RENDERER));
     printf("[GLWidget] 版本:   %s\n", (const char*)GLFunctions::instance().glGetString(GL_VERSION));
 
-    // ---- 1. 编译着色器程序 ----
+    //编译着色器程序
     m_shader = std::make_unique<Shader>();
     if (!m_shader->loadFromSource()) {
         printf("[GLWidget] 错误: 着色器编译失败!\n");
@@ -74,38 +73,30 @@ void GLWidget::initializeGL() {
         }
     printf("[GLWidget] 着色器编译成功\n");
 
-    // ---- 2. 创建渲染策略 (Strategy Pattern) ----
+    //创建渲染策略
     m_renderStrategy = std::make_unique<CubeRenderStrategy>();
     m_renderStrategy->init(&GLFunctions::instance());
 
-    // ---- 3. 创建默认纹理 (棋盘格) ----
+    //创建默认纹理 (棋盘格)
     createDefaultTexture();
-    }
+    }//initializeGL
 
-// 窗口大小变化时调整视口
 void GLWidget::resizeGL(int w, int h) {
     GLFunctions::instance().glViewport(0, 0, w, h);
     }
 
-// 每帧渲染函数: 核心渲染逻辑
 void GLWidget::paintGL() {
-    // 帧计数 (用于 FPS 统计)
-    ++m_frameCount;
+    ++m_frameCount; //帧计数
 
-    // 清空颜色和深度缓冲
+    //清空颜色和深度缓冲
     GLFunctions::instance().glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
     if (!m_shader || !m_shader->isValid() || !m_renderStrategy) return;
 
     // 更新旋转角度 (自动旋转 + 鼠标交互)
     if (m_rotationEnabled)
         m_rotation += 1.0f;  // 每帧旋转 1 度
 
-    // ---- 计算并设置 MVP 矩阵 ----
-    m_shader->bind();
-
-    // --- 模型矩阵 (Model) ---
-    // 将模型从局部坐标系变换到世界坐标系
+    //模型矩阵
     QMatrix4x4 model;
     model.translate(0.0f, 0.0f, 0.0f);              // 平移到原点
     model.rotate(m_rotateY, 0.0f, 1.0f, 0.0f);      // 鼠标Y轴旋转
@@ -113,31 +104,29 @@ void GLWidget::paintGL() {
     model.rotate(m_rotation, 0.0f, 1.0f, 0.0f);     // 自动绕Y轴旋转
     model.scale(m_scale);                             // 缩放
 
-    // --- 视图矩阵 (View) ---
-    // 定义相机位置: 在 Z 轴正方向看向原点
+    //视图矩阵
     QMatrix4x4 view;
     view.translate(0.0f, 0.0f, -3.5f);
 
-    // --- 投影矩阵 (Projection) ---
-    // 透视投影: 模拟人眼"近大远小"效果
-    // 正交投影: 无透视变形，物体大小与距离无关
+    //投影矩阵
     float aspect = static_cast<float>(width()) / std::max(height(), 1);
     QMatrix4x4 projection;
-    if (m_orthoMode) {
-        // 正交投影: left/right/bottom/top/near/far
+    if (m_orthoMode) { //正交投影
         float size = 2.0f;
         projection.ortho(-size * aspect, size * aspect, -size, size, 0.1f, 100.0f);
-    } else {
+        }
+    else {   //透视投影
         projection.perspective(45.0f, aspect, 0.1f, 100.0f);
-    }
+        }
 
-    // 传入着色器 uniform 变量
+    //设置uniform
+    m_shader->bind();
     m_shader->setMat4("uModel",       model.constData());
     m_shader->setMat4("uView",        view.constData());
     m_shader->setMat4("uProjection",  projection.constData());
     m_shader->unbind();
 
-    // ---- 使用策略模式渲染 ----
+    //设置渲染策略
     m_renderStrategy->render(&GLFunctions::instance(), *m_shader);
     }//paintGL
 
@@ -197,19 +186,24 @@ void GLWidget::createDefaultTexture() {
             bool white = ((x / 8) + (y / 8)) % 2 == 0;
             int idx = (y * TEX_SIZE + x) * 4;
             if (white) {
-                checker[idx+0] = 220; checker[idx+1] = 220;
-                checker[idx+2] = 220; checker[idx+3] = 255;
-            } else {
-                checker[idx+0] = 80; checker[idx+1] = 80;
-                checker[idx+2] = 90; checker[idx+3] = 255;
+                checker[idx+0] = 220;
+                checker[idx+1] = 220;
+                checker[idx+2] = 220;
+                checker[idx+3] = 255;
+                }
+            else {
+                checker[idx+0] = 80;
+                checker[idx+1] = 80;
+                checker[idx+2] = 90;
+                checker[idx+3] = 255;
+                }
             }
         }
-    }
     auto defaultTex = std::make_unique<Texture>();
     defaultTex->create(checker, TEX_SIZE, TEX_SIZE);
     m_texture = std::move(defaultTex);
     m_renderStrategy->setTexture(m_texture->id());
-}
+    }
 
 // ============================================================
 // 设置投影模式: true=正交, false=透视
@@ -217,7 +211,7 @@ void GLWidget::createDefaultTexture() {
 void GLWidget::setProjectionMode(bool ortho) {
     m_orthoMode = ortho;
     update();
-}
+    }
 
 // ============================================================
 // 移除纹理 (恢复默认棋盘格)
@@ -227,11 +221,11 @@ void GLWidget::removeTexture() {
     createDefaultTexture();
     printf("[GLWidget] 纹理已移除，恢复默认棋盘格\n");
     doneCurrent();
-}
+    }
 
 // ============================================================
 // 启用/禁用自动旋转
 // ============================================================
 void GLWidget::setRotationEnabled(bool enabled) {
     m_rotationEnabled = enabled;
-}
+    }
