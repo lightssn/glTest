@@ -3,31 +3,46 @@ project(glTest LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_AUTOMOC ON)   # Qt 元对象编译 (Q_OBJECT 宏)
-set(CMAKE_AUTOUIC ON)   # Qt UI 文件编译 (.ui → ui_*.h)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
 
 # MSVC 处理 UTF-8 编码的中文注释
 if(MSVC)
     add_compile_options(/utf-8)
 endif()
 
-find_package(Qt5 REQUIRED COMPONENTS Widgets OpenGL)
+#优先查找Qt6
+find_package(Qt6 QUIET COMPONENTS Widgets OpenGL OpenGLWidgets)
+if(Qt6_FOUND)
+    set(QT_VERSION_MAJOR 6)
+    set(QT_LIBS
+        Qt6::Widgets
+        Qt6::OpenGL
+        Qt6::OpenGLWidgets
+    )
+else()
+    find_package(Qt5 REQUIRED COMPONENTS Widgets OpenGL)
+    set(QT_VERSION_MAJOR 5)
+    set(QT_LIBS
+        Qt5::Widgets
+        Qt5::OpenGL
+    )
+endif()
+
 find_package(FreeImage REQUIRED)
 
 add_executable(glTest
     src/main.cpp
     src/mainwindow.cpp
-    src/mainwindow.ui     # Qt Designer UI 文件
+    src/mainwindow.ui
     src/glwidget.cpp
     src/texture.cpp
     src/cuberenderstrategy.cpp
 )
 
 target_include_directories(glTest PRIVATE src)
-target_link_libraries(glTest PRIVATE
-    Qt5::Widgets
-    Qt5::OpenGL
-)
+
+target_link_libraries(glTest PRIVATE ${QT_LIBS})
 if(WIN32)
 target_link_libraries(glTest PRIVATE
 	freeimage::FreeImage

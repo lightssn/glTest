@@ -3,20 +3,17 @@
 #include <vector>
 #include <FreeImage.h>
 
-// 将 RGBA 像素数据上传到 GPU
+//RGBA像素数据上传到GPU
 bool Texture::create(const unsigned char* data, int w, int h) {
     cleanup();
 
     GLFunctions::instance().glGenTextures(1, &m_id);
     GLFunctions::instance().glBindTexture(GL_TEXTURE_2D, m_id);
-
     GLFunctions::instance().glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     GLFunctions::instance().glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     GLFunctions::instance().glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     GLFunctions::instance().glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-
-    GLFunctions::instance().glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0,
-                                         GL_RGBA, GL_UNSIGNED_BYTE, data);
+    GLFunctions::instance().glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
     GLFunctions::instance().glGenerateMipmap(GL_TEXTURE_2D);
 
     m_width  = w;
