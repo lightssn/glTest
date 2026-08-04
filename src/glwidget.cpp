@@ -6,18 +6,9 @@
 #include <QMouseEvent>
 #include <QMatrix4x4>
 #include <QVector3D>
-#include <algorithm>  // std::clamp, std::max
+#include <algorithm> //std::clamp, std::max
 #include <cstdio>
 #include <cmath>
-
-// ============================================================
-// GLWidget 实现
-//
-// 渲染管线流程:
-//   1. initializeGL()  - 初始化OpenGL、编译着色器、创建VBO/VAO
-//   2. paintGL()       - 每帧: 更新角度 → 计算MVP → 设置Uniform → 绘制
-//   3. resizeGL()      - 窗口大小变化时更新视口和投影矩阵
-// ============================================================
 
 GLWidget::GLWidget(QWidget* parent) : QOpenGLWidget(parent) {
     // 设置焦点策略以接收键盘事件
@@ -42,18 +33,18 @@ GLWidget::GLWidget(QWidget* parent) : QOpenGLWidget(parent) {
     }
 
 GLWidget::~GLWidget() {
-    // QOpenGLWidget 析构时会自动清理 OpenGL 资源
-    // 但智能指针的析构函数需要 OpenGL context
-    // 所以在这里显式释放
     makeCurrent();
     m_renderStrategy.reset();
     m_texture.reset();
     m_shader.reset();
     doneCurrent();
+
+    //在OpenGL上下文对象销毁前释放函数指针，避免触发断言
+    GLFunctions::destroy();
     }
 
 void GLWidget::initializeGL() {
-    GLFunctions::instance().init(); //初始化OpenGL函数指针
+    GLFunctions::init(); //初始化OpenGL函数指针
 
     //设置OpenGL状态
     GLFunctions::instance().glEnable(GL_DEPTH_TEST);   // 开启深度测试: 正确遮挡关系
@@ -205,17 +196,13 @@ void GLWidget::createDefaultTexture() {
     m_renderStrategy->setTexture(m_texture->id());
     }
 
-// ============================================================
 // 设置投影模式: true=正交, false=透视
-// ============================================================
 void GLWidget::setProjectionMode(bool ortho) {
     m_orthoMode = ortho;
     update();
     }
 
-// ============================================================
 // 移除纹理 (恢复默认棋盘格)
-// ============================================================
 void GLWidget::removeTexture() {
     makeCurrent();
     createDefaultTexture();
@@ -223,16 +210,12 @@ void GLWidget::removeTexture() {
     doneCurrent();
     }
 
-// ============================================================
-// 启用/禁用自动旋转
-// ============================================================
+//自动旋转
 void GLWidget::setRotationEnabled(bool enabled) {
     m_rotationEnabled = enabled;
     }
 
-// ============================================================
 // 设置 3D 视口背景色（主题切换用）
-// ============================================================
 void GLWidget::setClearColor(float r, float g, float b) {
     makeCurrent();
     GLFunctions::instance().glClearColor(r, g, b, 1.0f);
